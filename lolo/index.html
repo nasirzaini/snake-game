@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lolo the Talking Cat</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; overflow: hidden; }
+  body {
+    display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 16px 16px 28px;
+    background: linear-gradient(#5b4bb5, #b58be0 calc(100% - 150px), #e8c98f calc(100% - 149px));
+    color: #fff; font: 600 18px system-ui, sans-serif; user-select: none; -webkit-user-select: none;
+  }
+  #say { margin: 0; min-height: 2.6em; max-width: 34em; text-align: center; }
+  svg { flex: 1; min-height: 0; width: 100%; touch-action: manipulation; }
+  nav { display: flex; gap: 12px; }
+  button {
+    min-height: 52px; padding: 10px 24px; border: 0; border-radius: 26px;
+    background: #fff; color: #35276e; font: inherit; cursor: pointer; touch-action: manipulation;
+  }
+  button[aria-pressed=true] { background: #ff7f6e; color: #2b0f0a; }
+  button:focus-visible, .tap:focus-visible { outline: 4px solid #ffd84d; outline-offset: 2px; }
+  .tap { cursor: pointer; }
+  svg g, svg ellipse, svg path { transform-box: fill-box; transform-origin: center; }
+  #pet { transform-origin: 50% 100%; animation: breathe 3s ease-in-out infinite; }
+  #tail { transform-origin: 0 100%; animation: wag 1.6s ease-in-out infinite; }
+  .ears { animation: sway 2.4s ease-in-out infinite; }
+  .left { transform-origin: 100% 100%; }
+  .right { transform-origin: 0 100%; animation-direction: reverse; }
+  #eyes { animation: blink 4s infinite; }
+  #happy, #cookie { opacity: 0; }
+  .laugh #eyes, .eat #eyes, .pat #eyes { opacity: 0; }
+  .laugh #happy, .eat #happy, .pat #happy { opacity: 1; }
+  .laugh #pet { animation: wobble .22s ease-in-out infinite; }
+  .hop #pet { animation: hop .5s ease-out; }
+  .pat #pet { animation: squash .5s ease-in-out infinite; }
+  .listen #head { transform: rotate(7deg); }
+  #head { transition: transform .3s; }
+  .eat #cookie { animation: fly .7s ease-in forwards; }
+  @keyframes breathe { 50% { transform: scale(1.015, .985); } }
+  @keyframes wag { 50% { transform: rotate(10deg); } }
+  @keyframes sway { 50% { transform: rotate(5deg); } }
+  @keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.08); } }
+  @keyframes wobble { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+  @keyframes hop { 40% { transform: translateY(-45px) scale(.97, 1.04); } }
+  @keyframes squash { 50% { transform: scale(1.04, .95); } }
+  @keyframes fly { from { opacity: 1; transform: translate(150px, 230px) rotate(0); } 90% { opacity: 1; } to { opacity: 0; transform: rotate(200deg) scale(.5); } }
+  @media (prefers-reduced-motion: reduce) { svg * { animation-duration: 0s !important; } }
+</style>
+</head>
+<body>
+<p id="say" role="status">Hi, I'm Lolo! Tap my head, belly or paws, or let me listen and I'll repeat what you say.</p>
+<svg id="stage" viewBox="0 0 440 560" aria-label="Lolo the talking cat">
+  <ellipse cx="220" cy="532" rx="130" ry="16" fill="#35276e" opacity=".25"/>
+  <g id="pet">
+    <path id="tail" d="M275 465 C350 500 408 455 390 395 C382 365 350 370 350 398 C350 420 380 422 388 405 C398 456 350 475 285 425Z" fill="#d98765" stroke="#9f583f" stroke-width="5" stroke-linejoin="round"/>
+    <g id="feet" class="tap" role="button" tabindex="0" aria-label="Tickle feet">
+      <ellipse cx="172" cy="512" rx="42" ry="23" fill="#d98765"/>
+      <ellipse cx="268" cy="512" rx="42" ry="23" fill="#d98765"/>
+      <path d="M150 505v14M166 507v14M274 507v14M290 505v14" stroke="#9f583f" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g id="belly" class="tap" role="button" tabindex="0" aria-label="Tickle belly">
+      <path d="M150 360 Q105 385 112 430M290 360 Q335 385 328 430" fill="none" stroke="#d98765" stroke-width="30" stroke-linecap="round"/>
+      <ellipse cx="220" cy="410" rx="88" ry="105" fill="#d98765"/>
+      <ellipse cx="220" cy="428" rx="58" ry="74" fill="#f5d9bd"/>
+    </g>
+    <g id="head" class="tap" role="button" tabindex="0" aria-label="Pat head">
+      <g class="ears">
+        <path d="M105 160 L115 55 Q120 35 138 52 L190 120Z" fill="#d98765" stroke="#9f583f" stroke-width="6" stroke-linejoin="round"/>
+        <path d="M335 160 L325 55 Q320 35 302 52 L250 120Z" fill="#d98765" stroke="#9f583f" stroke-width="6" stroke-linejoin="round"/>
+        <path d="M126 118 L132 75 L160 119Z M314 118 L308 75 L280 119Z" fill="#f3a99a"/>
+      </g>
+      <ellipse cx="220" cy="198" rx="138" ry="108" fill="#d98765" stroke="#9f583f" stroke-width="5"/>
+      <path d="M135 130 Q220 95 305 130" fill="none" stroke="#a95f45" stroke-width="8" stroke-linecap="round"/>
+      <path d="M132 148 Q150 138 168 137 M272 137 Q290 138 308 148" fill="none" stroke="#a95f45" stroke-width="7" stroke-linecap="round"/>
+      <g fill="none" stroke="#fff0df" stroke-width="4" stroke-linecap="round">
+        <path d="M120 224 L48 210 M120 236 L42 240 M320 224 L392 210 M320 236 L398 240"/>
+      </g>
+      <g id="eyes">
+        <ellipse cx="155" cy="195" rx="20" ry="25" fill="#2a2350"/><ellipse cx="285" cy="195" rx="20" ry="25" fill="#2a2350"/>
+        <circle cx="162" cy="185" r="7" fill="#fff"/><circle cx="292" cy="185" r="7" fill="#fff"/>
+      </g>
+      <path id="happy" d="M135 200 Q155 172 175 200M265 200 Q285 172 305 200" fill="none" stroke="#2a2350" stroke-width="9" stroke-linecap="round"/>
+      <ellipse cx="122" cy="232" rx="20" ry="11" fill="#ff9d8f" opacity=".7"/><ellipse cx="318" cy="232" rx="20" ry="11" fill="#ff9d8f" opacity=".7"/>
+      <path d="M207 224 Q220 213 233 224 Q220 238 207 224Z" fill="#f3a99a" stroke="#9f583f" stroke-width="3"/>
+      <path id="smile" d="M186 232 Q220 262 254 232" fill="none" stroke="#2a2350" stroke-width="7" stroke-linecap="round"/>
+      <g id="mouth" visibility="hidden">
+        <ellipse cx="220" cy="250" rx="32" ry="30" fill="#5a1f3d"/><ellipse cx="220" cy="266" rx="19" ry="11" fill="#ff7f6e"/>
+      </g>
+    </g>
+    <path d="M145 312 Q220 350 295 312 L300 336 Q220 376 140 336Z" fill="#ffd84d"/>
+    <path d="M262 340 L296 400 L262 408 L240 348Z" fill="#f2bf2b"/>
+  </g>
+  <g id="cookie">
+    <circle cx="220" cy="250" r="24" fill="#d99a4e"/>
+    <circle cx="212" cy="243" r="4" fill="#6b3d1a"/><circle cx="228" cy="247" r="4" fill="#6b3d1a"/><circle cx="218" cy="260" r="4" fill="#6b3d1a"/>
+  </g>
+</svg>
+<nav>
+  <button id="listen" aria-pressed="false">Start listening</button>
+  <button id="feed">Give cookie</button>
+</nav>
+<script>
+const $ = id => document.getElementById(id);
+const PITCH = 1.55; // playback speed: higher is squeakier
+const HELLO = $('say').textContent; // Lolo the talking cat
+let audio, mic, voice = newVoice(), speaking = false, deafUntil = 0, timer;
+
+function newVoice(floor = .005) { return { chunks: [], heard: false, quiet: 0, length: 0, floor }; }
+function loudness(samples) {
+  let sum = 0;
+  for (const s of samples) sum += s * s;
+  return Math.sqrt(sum / samples.length);
+}
+// Feed microphone chunks in; returns the whole phrase once the speaker goes quiet, otherwise null.
+function hear(v, chunk, seconds) {
+  const level = loudness(chunk), loud = level > Math.max(.015, v.floor * 3);
+  v.chunks.push(chunk);
+  if (!v.heard) {
+    v.heard = loud;
+    v.floor = v.floor * .95 + level * .05;
+    if (!loud && v.chunks.length > 6) v.chunks.shift(); // keep a little lead-in so the first sound isn't cut
+    return null;
+  }
+  v.length += seconds;
+  v.quiet = loud ? 0 : v.quiet + seconds;
+  if (v.quiet < .7 && v.length < 8) return null;
+  const phrase = new Float32Array(v.chunks.reduce((n, c) => n + c.length, 0));
+  let at = 0;
+  for (const c of v.chunks) { phrase.set(c, at); at += c.length; }
+  Object.assign(v, newVoice(v.floor));
+  return phrase;
+}
+
+function openMouth(amount) {
+  $('mouth').setAttribute('visibility', amount > .08 ? 'visible' : 'hidden');
+  $('smile').setAttribute('visibility', amount > .08 ? 'hidden' : 'visible');
+  $('mouth').style.transform = `scale(${.75 + amount * .25}, ${amount})`;
+}
+function speak(phrase, rate) {
+  speaking = true;
+  clearTimeout(timer);
+  $('stage').setAttribute('class', '');
+  const buffer = audio.createBuffer(1, phrase.length, rate);
+  // Even out quiet and loud speakers.
+  const peak = phrase.reduce((m, s) => Math.max(m, Math.abs(s)), .01);
+  buffer.copyToChannel(phrase.map(s => s * .9 / peak), 0);
+  const source = audio.createBufferSource(), meter = audio.createAnalyser();
+  source.buffer = buffer;
+  source.playbackRate.value = PITCH;
+  source.connect(meter).connect(audio.destination);
+  const samples = new Float32Array(meter.fftSize);
+  const move = () => {
+    if (!speaking) return openMouth(0);
+    meter.getFloatTimeDomainData(samples);
+    openMouth(Math.min(1, loudness(samples) * 5));
+    requestAnimationFrame(move);
+  };
+  source.onended = () => {
+    speaking = false;
+    deafUntil = performance.now() + 300; // ignore the echo of Lolo's own voice
+    rest();
+  };
+  source.start();
+  move();
+}
+
+function wake() {
+  audio ||= new AudioContext(); // browsers only allow sound after a tap or key press
+  audio.resume();
+}
+function chirp(...notes) {
+  deafUntil = performance.now() + notes.length * 110 + 400;
+  notes.forEach((hz, i) => {
+    const at = audio.currentTime + i * .11, tone = audio.createOscillator(), gain = audio.createGain();
+    tone.type = 'triangle';
+    tone.frequency.setValueAtTime(hz, at);
+    tone.frequency.exponentialRampToValueAtTime(hz * 1.3, at + .09);
+    gain.gain.setValueAtTime(.3, at);
+    gain.gain.exponentialRampToValueAtTime(.001, at + .1);
+    tone.connect(gain).connect(audio.destination);
+    tone.start(at);
+    tone.stop(at + .1);
+  });
+}
+function rest() {
+  $('stage').setAttribute('class', mic ? 'listen' : '');
+  $('say').textContent = mic ? "I'm listening. Say something!" : HELLO;
+  openMouth(0);
+}
+function react(pose, text, ms, notes) {
+  if (speaking) return;
+  wake();
+  clearTimeout(timer);
+  $('stage').setAttribute('class', '');
+  $('stage').getBoundingClientRect(); // restarts the animation when the same spot is tapped twice
+  $('stage').setAttribute('class', pose);
+  $('say').textContent = text;
+  openMouth(pose === 'laugh' ? .8 : pose === 'eat' ? .9 : 0);
+  chirp(...notes);
+  Object.assign(voice, newVoice(voice.floor));
+  timer = setTimeout(rest, ms);
+}
+
+function stopListening() {
+  mic?.stream.getTracks().forEach(t => t.stop());
+  mic?.node.disconnect();
+  mic = null;
+  $('listen').textContent = 'Start listening';
+  $('listen').setAttribute('aria-pressed', 'false');
+  if (!speaking) rest();
+}
+async function startListening() {
+  wake();
+  $('listen').disabled = true;
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false } });
+    // Deprecated, but works in every browser without a separate worklet file.
+    const node = audio.createScriptProcessor(2048, 1, 1);
+    node.onaudioprocess = e => {
+      if (speaking || performance.now() < deafUntil) return;
+      const phrase = hear(voice, e.inputBuffer.getChannelData(0).slice(), e.inputBuffer.duration);
+      if (phrase) speak(phrase, audio.sampleRate);
+    };
+    audio.createMediaStreamSource(stream).connect(node).connect(audio.destination);
+    voice = newVoice();
+    mic = { stream, node };
+    $('listen').textContent = 'Stop listening';
+    $('listen').setAttribute('aria-pressed', 'true');
+    rest();
+  } catch {
+    $('say').textContent = "I can't hear you. Allow the microphone for this page (it needs an https link), then try again.";
+  }
+  $('listen').disabled = false;
+}
+
+$('listen').onclick = () => mic ? stopListening() : startListening();
+$('feed').onclick = () => react('eat', 'Yum, cookie!', 1500, [300, 260, 300, 260, 520]);
+const TAPS = {
+  head: () => react('pat', 'Mmm, that feels nice.', 1400, [440, 520]),
+  belly: () => react('laugh', 'Hee hee, that tickles!', 1300, [620, 700, 620, 700, 820]),
+  feet: () => react('hop', 'Whoa, my toes!', 900, [500, 900]),
+};
+for (const [id, tap] of Object.entries(TAPS)) {
+  $(id).addEventListener('click', tap);
+  $(id).addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tap(); }
+  });
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden && mic) stopListening(); });
+</script>
+</body>
+</html>
